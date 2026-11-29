@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mic, Sparkles, ArrowRight, Store, Phone, Mail, Lock, User as UserIcon } from 'lucide-react';
+import { Mic, ArrowRight, Store, Phone, Mail, Lock, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 
 export const AuthPage: React.FC = () => {
-  const { login, register, demoLogin } = useAuth();
+  const { login, register } = useAuth();
   const { t, language, toggleLanguage, showToast } = useApp();
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [loading, setLoading] = useState(false);
-  const [demoLoading, setDemoLoading] = useState(false);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,23 +26,11 @@ export const AuthPage: React.FC = () => {
       } else {
         await register({ name, email, password, shop_name: shopName, phone });
       }
-      showToast(mode === 'login' ? 'Welcome back!' : 'Shop account created!', 'success');
+      showToast(mode === 'login' ? 'Welcome back' : 'Shop account created', 'success');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Authentication failed', 'error');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    setDemoLoading(true);
-    try {
-      await demoLogin();
-      showToast('Logged into Sharma Kirana Store (Demo)', 'success');
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Demo login failed', 'error');
-    } finally {
-      setDemoLoading(false);
     }
   };
 
@@ -74,27 +61,6 @@ export const AuthPage: React.FC = () => {
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {mode === 'login' ? t.auth.loginSubtitle : t.auth.registerSubtitle}
           </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleDemoLogin}
-          disabled={demoLoading}
-          className="w-full py-3.5 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-soft flex items-center justify-center gap-2 transition-[transform,opacity,background-color] active:scale-[0.99] disabled:opacity-60"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>{demoLoading ? t.common.loading : t.auth.demoLogin}</span>
-        </button>
-        <p className="text-xs text-center text-slate-500 dark:text-slate-400 mt-2 mb-6">
-          {t.auth.demoHint}
-        </p>
-
-        <div className="relative flex py-2 items-center mb-5">
-          <div className="flex-grow border-t border-black/10 dark:border-white/10" />
-          <span className="flex-shrink mx-3 text-xs font-medium text-slate-400">
-            {mode === 'login' ? t.auth.signIn : t.auth.createAccount}
-          </span>
-          <div className="flex-grow border-t border-black/10 dark:border-white/10" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -188,7 +154,7 @@ export const AuthPage: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white/10 dark:hover:bg-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
           >
             <span>{loading ? t.common.loading : mode === 'login' ? t.auth.signIn : t.auth.createAccount}</span>
             <ArrowRight className="w-4 h-4" />
